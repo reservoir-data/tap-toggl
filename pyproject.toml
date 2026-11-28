@@ -15,13 +15,13 @@ keywords = [
   "Toggl",
 ]
 license = "Apache-2.0"
-requires-python = ">=3.12"
+requires-python = ">=3.13"
 classifiers = [
   "Programming Language :: Python :: 3 :: Only",
-  "Programming Language :: Python :: 3.12",
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: 3.16",
 ]
 dynamic = [
   "version",
@@ -30,18 +30,18 @@ dependencies = [
   "requests~=2.34",
   "singer-sdk~=0.55.0a1",
 ]
-[[project.authors]]
-name = "Edgar Ramírez"
-email = "edgarrm358@gmail.com"
 [[project.maintainers]]
 name = "Edgar Ramírez"
 email = "edgarrm358@gmail.com"
-[project.scripts]
-tap-toggl = "tap_toggl.tap:TapToggl.cli"
+[[project.authors]]
+name = "Edgar Ramírez"
+email = "edgarrm358@gmail.com"
 [project.urls]
 Documentation = "https://github.com/reservoir-data/tap-toggl#readme"
 Homepage = "https://github.com/reservoir-data/tap-toggl"
 Source = "https://github.com/reservoir-data/tap-toggl"
+[project.scripts]
+tap-toggl = "tap_toggl.tap:TapToggl.cli"
 
 [dependency-groups]
 dev = [
@@ -60,8 +60,8 @@ typing = [
 ]
 
 [tool.hatch.version]
-fallback-version = "0.1.0.dev0"
 source = "vcs"
+fallback-version = "0.1.0.dev0"
 
 [tool.uv]
 required-version = ">=0.10"
@@ -92,7 +92,7 @@ flake8-annotations.allow-star-arg-any = true
 pydocstyle.convention = "google"
 
 [tool.pyproject-fmt]
-max_supported_python = "3.15"
+max_supported_python = "3.16"
 table_format = "long"
 
 [tool.mypy]
@@ -126,7 +126,7 @@ testpaths = [ "tests" ]
 
 [tool.tox]
 requires = [
-  "tox>=4.55",
+  "tox>=4.61",
   "tox-uv>=1.35",
 ]
 env_list = [
@@ -141,7 +141,7 @@ commands = [ [ "deptry", "." ] ]
 labels = [ "check" ]
 [tool.tox.env.test]
 description = "run tests on Python {py_dot_ver}"
-base_python = "3.14"  # TODO: Use .python-version (https://github.com/tox-dev/tox/issues/3894)
+base_python_file = [ ".python-version" ]
 [tool.tox.env.typing]
 description = "type checks with mypy and ty"
 dependency_groups = [ "testing", "typing" ]
