@@ -5,7 +5,7 @@ Copyright (c) 2026 Edgar-Ramírez Mondragón
 
 from __future__ import annotations
 
-import datetime
+import datetime as dt
 import math
 from typing import TYPE_CHECKING, Any, override
 
@@ -127,8 +127,8 @@ class TimeEntries(TogglStream):
         params = {}
         if since := self.get_starting_timestamp(context):
             # Since cannot be older than 3 months
-            now = datetime.datetime.now(datetime.UTC)
-            three_months_ago = now - datetime.timedelta(days=90)
+            now = dt.datetime.now(dt.UTC)
+            three_months_ago = now - dt.timedelta(days=90)
             if since < three_months_ago:
                 self.log(
                     "Since cannot be older than 3 months, setting to %s",
