@@ -3,115 +3,33 @@ name: Test tap-toggle
 on:
   push:
     branches: [main]
-    paths:
-      - tap_toggl/**
-      - tests/**
-      - pyproject.toml
-      - uv.lock
-      - .github/workflows/test.yaml
   pull_request:
-    paths:
-      - tap_toggl/**
-      - tests/**
-      - pyproject.toml
-      - uv.lock
-      - .github/workflows/test.yaml
+  merge_group:
   schedule:
-  # Run weekly on Monday at 12:00 PM UTC
   - cron: "0 12 * * 1"
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 concurrency:
-  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  FORCE_COLOR: 1
-  # renovate: datasource=pypi depName=prek
-  PREK_VERSION: ~=0.5.11
-  # renovate: datasource=pypi depName=uv
-  UV_VERSION: ~=0.13.10
-  # renovate: datasource=pypi depName=tox
-  TOX_VERSION: ~=4.67.15
-  # renovate: datasource=pypi depName=tox-uv
-  TOX_UV_VERSION: ~=1.37.9
+permissions: {}
 
 jobs:
-  build-package:
-    name: Build & verify package
-    runs-on: ubuntu-26.04
-    outputs:
-      supported-python-versions: ${{ steps.baipp.outputs.supported_python_classifiers_json_array }}
-    steps:
-      - uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: hynek/build-and-inspect-python-package@v3.0.2
-        id: baipp
-
-  test:
-    name: Test
-    runs-on: ubuntu-26.04
-    needs: build-package
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        python-version: ${{ fromJson(needs.build-package.outputs.supported-python-versions) }}
-
-    steps:
-    - uses: actions/checkout@v7.0.1
-      with:
-        persist-credentials: false
-    - uses: astral-sh/setup-uv@v10.4.0
-      with:
-        python-version: ${{ matrix.python-version }}
-        version: ${{ env.UV_VERSION }}
-    - name: Run tests
-      env:
-        TAP_TOGGL_USERNAME: ${{ secrets.TAP_TOGGL_USERNAME }}
-        TAP_TOGGL_PASSWORD: ${{ secrets.TAP_TOGGL_PASSWORD }}
-        MATRIX_PYTHON_VERSION: ${{ matrix.python-version }}
-      run: >
-        uvx
-        --with "tox-uv${TOX_UV_VERSION}"
-        --with "tox${TOX_VERSION}"
-        tox -e "${MATRIX_PYTHON_VERSION}"
-
-  static:
-    name: Static analysis
-    runs-on: ubuntu-26.04
-    steps:
-    - uses: actions/checkout@v7.0.1
-      with:
-        persist-credentials: false
-    - uses: astral-sh/setup-uv@v10.4.0
-      with:
-        version: ${{ env.UV_VERSION }}
-    - run: uv tool install --with "tox-uv${TOX_UV_VERSION}" --from "tox${TOX_VERSION}" tox
-    - name: Static type checking
-      run: tox -e typing
-    - name: Unused, missing and transitive dependencies
-      run: tox -e dependencies
-
-  pre-commit:
-    name: pre-commit
-    runs-on: ubuntu-26.04
-    steps:
-    - uses: actions/checkout@v7.0.1
-      with:
-        persist-credentials: false
-
-    - name: Install the latest version of uv
-      uses: astral-sh/setup-uv@v10.4.0
-      with:
-        version: ${{ env.UV_VERSION }}
-
-    - run: >
-        uvx
-        --with "prek${PREK_VERSION}"
-        prek run --show-diff-on-failure --all-files
+  ci:
+    uses: reservoir-data/actions/.github/workflows/test-python.yml@v0.0.1a2
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      pre-commit: true
+      runtime-paths: |
+        tap_toggl/**
+        tests/**
+        pyproject.toml
+        uv.lock
+        .github/workflows/**
+    secrets:
+      test-env: |
+        TAP_TOGGL_USERNAME=${{ secrets.TAP_TOGGL_USERNAME }}
+        TAP_TOGGL_PASSWORD=${{ secrets.TAP_TOGGL_PASSWORD }}
