@@ -23,12 +23,6 @@ jobs:
       pull-requests: read
     with:
       pre-commit: true
-      runtime-paths: |
-        tap_toggl/**
-        tests/**
-        pyproject.toml
-        uv.lock
-        .github/workflows/**
     secrets:
       test-env: |
         TAP_TOGGL_USERNAME=${{ secrets.TAP_TOGGL_USERNAME }}
