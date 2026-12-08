@@ -51,6 +51,14 @@ class TapToggl(Tap):
             A list of Toggl streams.
         """
         return [
-            streams.TimeEntries(tap=self),
+            streams.Clients(tap=self),
+            streams.Groups(tap=self),
+            streams.Me(tap=self),
+            streams.OrganizationUsers(tap=self),
             streams.Organizations(tap=self),
+            streams.Projects(tap=self),
+            streams.Tags(tap=self),
+            streams.Tasks(tap=self),
+            streams.TimeEntries(tap=self),
+            streams.Workspaces(tap=self),
         ]
