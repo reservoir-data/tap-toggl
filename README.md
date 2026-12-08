@@ -30,6 +30,21 @@ Built with the [Meltano Tap SDK](https://sdk.meltano.com) for Singer Taps.
 - `schema-flattening`
 - `batch`
 
+## Streams
+
+| Stream | Endpoint | Replication |
+|:-------|:---------|:------------|
+| `clients` | `/me/clients` | Incremental (`at`) |
+| `groups` | `/organizations/{organization_id}/groups` | Full table, only for organizations the user administers |
+| `me` | `/me` | Full table |
+| `organization_users` | `/organizations/{organization_id}/users` | Full table, only for organizations the user administers |
+| `organizations` | `/me/organizations` | Full table (the endpoint has no `since` filter) |
+| `projects` | `/me/projects` | Incremental (`at`), includes archived projects |
+| `tags` | `/me/tags` | Incremental (`at`) |
+| `tasks` | `/me/tasks` | Incremental (`at`), includes done tasks |
+| `time_entries` | `/me/time_entries` | Incremental (`at`), limited by the API to the last 90 days |
+| `workspaces` | `/me/workspaces` | Incremental (`at`) |
+
 ## Settings
 
 | Setting | Required | Default | Description |

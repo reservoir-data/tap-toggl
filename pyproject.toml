@@ -114,7 +114,8 @@ addopts = [
 ]
 filterwarnings = [
   "error",
-  "default:No records returned in stream 'time_entries':UserWarning",
+  "default:No records returned in stream:UserWarning",
+  "default:No records were available to test:UserWarning",
   "default:Fields in transformed catalog but not in records:UserWarning",
 ]
 log_level = "INFO"
