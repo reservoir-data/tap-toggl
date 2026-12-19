@@ -38,7 +38,7 @@ class TogglStream(RESTStream[Any]):
             return HTTPBasicAuth(api_token, "api_token")
         if username := self.config.get("username"):
             password = self.config.get("password")
-            return HTTPBasicAuth(username, password)  # type: ignore[arg-type]  # ty: ignore[no-matching-overload]
+            return HTTPBasicAuth(username, password)  # mypy: ignore[arg-type]  # ty: ignore[no-matching-overload]
 
         msg = "Invalid auth configuration"
         raise ValueError(msg)
