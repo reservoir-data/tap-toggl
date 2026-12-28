@@ -33,3 +33,7 @@ TestTapToggl = get_tap_test_class(
         ],
     ),
 )
+
+# The `runner` fixture already syncs every stream, so this test would only repeat the
+# same requests and use up the hourly Toggl API quota.
+del TestTapToggl.test_tap_stream_connections  # type: ignore[attr-defined]  # ty: ignore[missing-attribute]
